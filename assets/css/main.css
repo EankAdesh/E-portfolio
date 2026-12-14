@@ -1176,14 +1176,6 @@ section,
   row-gap: 30px;
 }
 
-/* Core Skills Layout */
-.about .content-wrapper .skills-showcase .skills-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 35px;
-  row-gap: 30px;
-}
-
 .about .content-wrapper .skills-showcase .skills-list .skill-item {
   margin-bottom: 0;
   min-width: 0;
@@ -1257,34 +1249,22 @@ section,
   }
 }
 
-@media (max-width: 992px) {
-  .about .profile-card {
-    position: static;
-    margin-bottom: 40px;
-  }
-
-  .about .content-wrapper .bio-section h2 {
-    font-size: 30px;
-  }
-
-  .about .content-wrapper .details-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about .content-wrapper .skills-showcase h3 {
-    font-size: 24px;
-  }
-}
-
 @media (max-width: 576px) {
   .about .profile-card {
     padding: 30px 20px;
+  }
+
+  /* Core Skills - Mobile Layout */
+  .about .content-wrapper .skills-showcase .skills-list {
+    grid-template-columns: 1fr;
   }
 
   .about .profile-card .profile-header .profile-avatar {
     width: 120px;
     height: 120px;
   }
+
+  /* Keep your remaining existing mobile CSS below */
 
   .about .profile-card .profile-stats {
     grid-template-columns: repeat(3, 1fr);
@@ -1307,7 +1287,6 @@ section,
     font-size: 24px;
   }
 }
-
 /*--------------------------------------------------------------
 # Resume Section
 --------------------------------------------------------------*/
