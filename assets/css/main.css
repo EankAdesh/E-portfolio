@@ -144,6 +144,11 @@ h6 {
 /*--------------------------------------------------------------
 # Global Header
 --------------------------------------------------------------*/
+
+/* =========================================
+   ADETECH RESPONSIVE HEADER
+========================================= */
+
 .header {
   --heading-color: #ffffff;
   color: var(--default-color);
@@ -155,15 +160,19 @@ h6 {
 
 .header .logo {
   line-height: 1;
+  min-width: 0;
 }
 
 .header .logo img {
+  max-width: 100%;
   max-height: 36px;
+  width: auto;
   margin-right: 8px;
+  object-fit: contain;
 }
 
 .header .logo h1 {
-  font-size: 30px;
+  font-size: clamp(21px, 2.5vw, 30px);
   margin: 0;
   font-weight: 400;
   color: var(--heading-color);
@@ -175,8 +184,9 @@ h6 {
   background: var(--accent-color);
   font-size: 14px;
   padding: 8px 25px;
-  margin: 0 0 0 30px;
+  margin: 0 0 0 20px;
   border-radius: 50px;
+  white-space: nowrap;
   transition: 0.3s;
 }
 
@@ -186,15 +196,17 @@ h6 {
   background: color-mix(in srgb, var(--accent-color), transparent 15%);
 }
 
-@media (max-width: 1200px) {
+/* Tablet and mobile header */
+@media (max-width: 1199px) {
   .header .logo {
     order: 1;
   }
 
   .header .btn-getstarted {
     order: 2;
-    margin: 0 15px 0 0;
-    padding: 6px 15px;
+    margin: 0 10px 0 0;
+    padding: 7px 15px;
+    font-size: 13px;
   }
 
   .header .navmenu {
@@ -202,9 +214,48 @@ h6 {
   }
 }
 
-.scrolled .header {
-  box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+/* Small mobile screens */
+@media (max-width: 575px) {
+  .header {
+    padding: 12px 0;
+  }
+
+  .header .logo img {
+    max-height: 30px;
+  }
+
+  .header .logo h1 {
+    font-size: 21px;
+  }
+
+  .header .btn-getstarted {
+    padding: 7px 12px;
+    font-size: 12px;
+    margin-right: 5px;
+  }
+
+  .mobile-nav-toggle {
+    font-size: 26px;
+    margin-right: 0;
+  }
 }
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .header .logo h1 {
+    font-size: 18px;
+  }
+
+  .header .btn-getstarted {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+}
+
+.scrolled .header {
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.1);
+}
+
 
 /* Global Header on Scroll
 ------------------------------*/
@@ -335,14 +386,17 @@ h6 {
 }
 
 /* Navmenu - Mobile */
+
+/* Navmenu - Mobile */
 @media (max-width: 1199px) {
   .mobile-nav-toggle {
     color: var(--nav-color);
     font-size: 28px;
-    line-height: 0;
+    line-height: 1;
     margin-right: 10px;
     cursor: pointer;
     transition: color 0.3s;
+    z-index: 10000;
   }
 
   .navmenu {
@@ -353,51 +407,50 @@ h6 {
   .navmenu ul {
     display: none;
     list-style: none;
-    position: absolute;
-    inset: 60px 20px 20px 20px;
-    padding: 10px 0;
+    position: fixed;
+    top: 75px;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    padding: 12px 0;
     margin: 0;
-    border-radius: 6px;
+    border-radius: 10px;
     background-color: var(--nav-mobile-background-color);
     overflow-y: auto;
+    overscroll-behavior: contain;
     transition: 0.3s;
     z-index: 9998;
-    box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
   }
 
   .navmenu a,
   .navmenu a:focus {
     color: var(--nav-dropdown-color);
-    padding: 10px 20px;
+    padding: 13px 20px;
     font-family: var(--nav-font);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 500;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    white-space: nowrap;
+    white-space: normal;
     transition: 0.3s;
   }
 
   .navmenu a i,
   .navmenu a:focus i {
     font-size: 12px;
-    line-height: 0;
-    margin-left: 5px;
+    line-height: 1;
+    margin-left: 8px;
     width: 30px;
     height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     border-radius: 50%;
     transition: 0.3s;
     background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
-  }
-
-  .navmenu a i:hover,
-  .navmenu a:focus i:hover {
-    background-color: var(--accent-color);
-    color: var(--contrast-color);
   }
 
   .navmenu a:hover,
@@ -406,32 +459,23 @@ h6 {
     color: var(--nav-dropdown-hover-color);
   }
 
-  .navmenu .active i,
-  .navmenu .active:focus i {
-    background-color: var(--accent-color);
-    color: var(--contrast-color);
-    transform: rotate(180deg);
-  }
-
   .navmenu .dropdown ul {
     position: static;
     display: none;
     z-index: 99;
-    padding: 10px 0;
-    margin: 10px 20px;
+    padding: 8px 0;
+    margin: 8px 16px;
     background-color: var(--nav-dropdown-background-color);
     border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
     box-shadow: none;
-    transition: all 0.5s ease-in-out;
   }
 
   .navmenu .dropdown ul ul {
     background-color: rgba(33, 37, 41, 0.1);
   }
 
-  .navmenu .dropdown>.dropdown-active {
+  .navmenu .dropdown > .dropdown-active {
     display: block;
-    background-color: rgba(33, 37, 41, 0.03);
   }
 
   .mobile-nav-active {
@@ -440,24 +484,37 @@ h6 {
 
   .mobile-nav-active .mobile-nav-toggle {
     color: #fff;
-    position: absolute;
-    font-size: 32px;
-    top: 15px;
-    right: 15px;
+    position: fixed;
+    top: 20px;
+    right: 16px;
     margin-right: 0;
-    z-index: 9999;
+    z-index: 10000;
   }
 
   .mobile-nav-active .navmenu {
     position: fixed;
     overflow: hidden;
     inset: 0;
-    background: rgba(33, 37, 41, 0.8);
+    background: rgba(20, 20, 20, 0.85);
     transition: 0.3s;
   }
 
-  .mobile-nav-active .navmenu>ul {
+  .mobile-nav-active .navmenu > ul {
     display: block;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 360px) {
+  .navmenu ul {
+    left: 10px;
+    right: 10px;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    padding: 12px 15px;
+    font-size: 15px;
   }
 }
 
@@ -770,18 +827,19 @@ section,
   text-wrap: balance;
 }
 
+
 /*--------------------------------------------------------------
-# Hero Section
+# Hero Section - Responsive
 --------------------------------------------------------------*/
 .hero {
-  padding-top: 80px;
+  padding: 100px 0 80px;
   min-height: 100vh;
+  min-height: 100svh;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding-bottom: 80px;
 }
 
 .hero img {
@@ -791,6 +849,7 @@ section,
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   z-index: 1;
 }
 
@@ -800,23 +859,25 @@ section,
   position: absolute;
   inset: 0;
   z-index: 2;
-  border-radius: 0;
 }
 
 .hero .container {
   position: relative;
   z-index: 3;
+  width: 100%;
 }
 
 .hero h2 {
   margin: 0;
-  font-size: 48px;
+  font-size: clamp(30px, 5vw, 48px);
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .hero p {
-  margin: 10px 0 0 0;
-  font-size: 24px;
+  margin: 12px 0 0;
+  font-size: clamp(17px, 2.5vw, 24px);
+  line-height: 1.6;
   color: color-mix(in srgb, var(--default-color), transparent 20%);
 }
 
@@ -830,19 +891,22 @@ section,
   margin-top: 30px;
   display: flex;
   justify-content: center;
-  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .hero .social-links a {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: color-mix(in srgb, var(--default-color), transparent 92%);
   color: var(--default-color);
-  font-size: 20px;
+  font-size: 19px;
   transition: 0.3s;
 }
 
@@ -852,13 +916,59 @@ section,
   transform: translateY(-3px);
 }
 
-@media (max-width: 768px) {
+/* Tablets */
+@media (max-width: 991px) {
+  .hero {
+    padding: 100px 0 70px;
+    min-height: 85vh;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 767px) {
+  .hero {
+    padding: 110px 0 60px;
+    min-height: 75vh;
+    text-align: center;
+  }
+
   .hero h2 {
-    font-size: 32px;
+    font-size: clamp(28px, 7vw, 36px);
   }
 
   .hero p {
-    font-size: 20px;
+    font-size: 18px;
+  }
+
+  .hero .social-links {
+    margin-top: 24px;
+    gap: 10px;
+  }
+
+  .hero .social-links a {
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+  .hero {
+    padding: 100px 0 50px;
+  }
+
+  .hero h2 {
+    font-size: 27px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .hero .social-links a {
+    width: 38px;
+    height: 38px;
   }
 }
 
@@ -1167,6 +1277,140 @@ section,
   color: var(--heading-color);
   margin-bottom: 32px;
 }
+
+/* =========================================
+   ADETECH - RESPONSIVE ABOUT SECTION
+========================================= */
+
+/* Tablets and smaller laptops */
+@media (max-width: 991px) {
+  .about .profile-card {
+    position: relative;
+    top: auto;
+    padding: 30px;
+    margin-bottom: 30px;
+  }
+
+  .about .content-wrapper .bio-section h2 {
+    font-size: 32px;
+  }
+
+  .about .content-wrapper .details-grid {
+    gap: 16px;
+  }
+
+  .about .content-wrapper .details-grid .detail-item {
+    padding: 18px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 767px) {
+  .about::before {
+    width: 400px;
+    height: 400px;
+    top: -15%;
+    right: -45%;
+  }
+
+  .about .profile-card {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .about .profile-card .profile-header {
+    padding-bottom: 22px;
+  }
+
+  .about .profile-card .profile-header .profile-avatar {
+    width: 120px;
+    height: 120px;
+  }
+
+  .about .profile-card .profile-header h3 {
+    font-size: 21px;
+  }
+
+  .about .profile-card .profile-stats {
+    gap: 8px;
+    padding: 22px 0;
+  }
+
+  .about .profile-card .profile-stats .stat-item h4 {
+    font-size: 23px;
+  }
+
+  .about .profile-card .profile-stats .stat-item p {
+    font-size: 11px;
+  }
+
+  .about .profile-card .profile-actions {
+    padding: 22px 0;
+  }
+
+  .about .profile-card .social-connect {
+    padding-top: 22px;
+  }
+
+  .about .content-wrapper .bio-section {
+    margin-bottom: 35px;
+  }
+
+  .about .content-wrapper .bio-section h2 {
+    font-size: 28px;
+    margin-bottom: 18px;
+  }
+
+  .about .content-wrapper .bio-section p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .about .content-wrapper .details-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 35px;
+  }
+
+  .about .content-wrapper .details-grid .detail-item {
+    padding: 18px;
+    gap: 13px;
+  }
+
+  .about .content-wrapper .details-grid .detail-item i {
+    font-size: 24px;
+  }
+
+  .about .content-wrapper .details-grid .detail-item .detail-content strong {
+    font-size: 14px;
+  }
+
+  .about .content-wrapper .skills-showcase h3 {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+  .about .profile-card {
+    padding: 20px 14px;
+  }
+
+  .about .profile-card .profile-stats .stat-item h4 {
+    font-size: 20px;
+  }
+
+  .about .profile-card .profile-stats .stat-item p {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+
+  .about .content-wrapper .bio-section h2 {
+    font-size: 25px;
+  }
+}
+
 
 /* Core Skills Layout */
 .about .content-wrapper .skills-showcase .skills-list {
@@ -3052,6 +3296,85 @@ section,
   border-left: 3px solid var(--accent-color);
 }
 
+/* =========================================
+   ADETECH - RESPONSIVE FOUNDATION
+========================================= */
+
+/* Consistent sizing across all devices */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Prevent horizontal overflow */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Responsive media */
+img,
+video,
+iframe,
+svg {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+/* Prevent long content from breaking layouts */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+span {
+  overflow-wrap: break-word;
+}
+
+/* Flexible page containers */
+.container {
+  width: 100%;
+}
+
+/* Responsive section spacing */
+.section {
+  padding: clamp(40px, 6vw, 80px) 0;
+}
+
+/* Responsive headings */
+.section-title h2 {
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+.section-title p {
+  max-width: 750px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Responsive form elements */
+input,
+textarea,
+select,
+button {
+  max-width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+
 .service-details .workflow-section .timeline .timeline-item .timeline-content h4 {
   font-size: 1.3rem;
   font-weight: 600;
@@ -3200,4 +3523,364 @@ section,
   color: var(--contrast-color);
   border-color: var(--accent-color);
   transform: translateY(-2px);
+}
+/* =========================================
+   ADETECH - RESPONSIVE RESUME SECTION
+========================================= */
+
+/* Tablets */
+@media (max-width: 991px) {
+  .resume .section-header .header-content h2 {
+    font-size: clamp(28px, 4vw, 34px);
+  }
+
+  .resume .experience-section .experience-cards .exp-card {
+    padding: 25px;
+  }
+
+  .resume .education-section .education-timeline .timeline-track {
+    padding-left: 32px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 767px) {
+  .resume .section-header {
+    margin-bottom: 30px;
+  }
+
+  .resume .section-header .header-content {
+    text-align: center;
+  }
+
+  .resume .section-header .header-content h2 {
+    font-size: 28px;
+  }
+
+  .resume .section-header .header-content p {
+    font-size: 15px;
+  }
+
+  .resume .experience-section {
+    margin-bottom: 35px;
+  }
+
+  .resume .experience-section .experience-cards {
+    gap: 18px;
+  }
+
+  .resume .experience-section .experience-cards .exp-card {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .resume .experience-section .experience-cards .exp-card .card-header {
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .resume .experience-section .experience-cards .exp-card .card-body h3 {
+    font-size: 20px;
+  }
+
+  .resume .experience-section .experience-cards .exp-card .card-body .description {
+    font-size: 14px;
+  }
+
+  .resume .education-section .education-timeline .timeline-track {
+    padding-left: 32px;
+  }
+
+  .resume .education-section .education-timeline .timeline-track::before {
+    left: 19px;
+  }
+
+  .resume .education-section .education-timeline .timeline-track .timeline-item {
+    margin-bottom: 25px;
+  }
+
+  .resume .education-section .education-timeline .timeline-track .timeline-item .timeline-marker {
+    left: -32px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .resume .education-section .education-timeline .timeline-track .timeline-item .timeline-content {
+    padding: 18px;
+  }
+
+  .resume .education-section .education-timeline .timeline-track .timeline-item .timeline-content h4 {
+    font-size: 19px;
+  }
+
+  .resume .education-section .education-timeline .timeline-track .timeline-item .timeline-content .description {
+    font-size: 14px;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+  .resume .section-header .header-content h2 {
+    font-size: 25px;
+  }
+
+  .resume .experience-section .experience-cards .exp-card {
+    padding: 16px;
+  }
+
+  .resume .experience-section .experience-cards .exp-card .card-header .period-badge {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  .resume .education-section .education-timeline .timeline-track .timeline-item .timeline-content {
+    padding: 14px;
+  }
+
+  .resume .education-section .education-timeline .timeline-track .timeline-item .timeline-content h4 {
+    font-size: 17px;
+  }
+}
+/* =========================================
+   ADETECH - RESPONSIVE SERVICES SECTION
+========================================= */
+
+/* Tablets */
+@media (max-width: 991px) {
+  .services .service-item {
+    padding: 30px 22px;
+  }
+
+  .services .cta-box {
+    padding: 35px 28px;
+  }
+
+  .services .cta-box h3 {
+    font-size: 23px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 767px) {
+  .services .service-item {
+    padding: 28px 20px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+  }
+
+  .services .icon-wrapper {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 16px;
+  }
+
+  .services .icon-wrapper i {
+    font-size: 26px;
+  }
+
+  .services h4 {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .services p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .services .read-more {
+    font-size: 14px;
+  }
+
+  .services .featured-tag {
+    top: 12px;
+    right: -34px;
+    font-size: 9px;
+    padding: 5px 34px;
+  }
+
+  .services .cta-box {
+    padding: 30px 20px;
+    border-radius: 16px;
+    text-align: center;
+  }
+
+  .services .cta-box h3 {
+    font-size: 22px;
+  }
+
+  .services .cta-box p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .services .cta-box .cta-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    font-size: 14px;
+  }
+
+  .services .cta-box::before {
+    width: 220px;
+    height: 220px;
+    right: -35%;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+  .services .service-item {
+    padding: 24px 16px;
+  }
+
+  .services h4 {
+    font-size: 17px;
+  }
+
+  .services .cta-box {
+    padding: 25px 16px;
+  }
+
+  .services .cta-box h3 {
+    font-size: 20px;
+  }
+
+  .services .cta-box .cta-btn {
+    padding: 11px 20px;
+    font-size: 13px;
+  }
+}
+/* =========================================
+   ADETECH - RESPONSIVE PORTFOLIO SECTION
+========================================= */
+
+/* Tablets */
+@media (max-width: 991px) {
+  .portfolio .portfolio-filters {
+    gap: 10px;
+    margin-bottom: 35px;
+  }
+
+  .portfolio .portfolio-card .portfolio-image-container .portfolio-overlay {
+    padding: 20px;
+  }
+
+  .portfolio .portfolio-bottom {
+    margin-top: 40px;
+    padding-top: 30px;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 767px) {
+  .portfolio .portfolio-filters {
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 30px;
+  }
+
+  .portfolio .portfolio-filters li {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+
+  .portfolio .portfolio-card {
+    margin-bottom: 25px;
+  }
+
+  .portfolio .portfolio-card .portfolio-image-container {
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+  }
+
+  .portfolio .portfolio-card .portfolio-image-container .portfolio-overlay {
+    opacity: 1;
+    padding: 15px;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.75) 100%
+    );
+  }
+
+  .portfolio .portfolio-card .portfolio-image-container .portfolio-overlay .portfolio-info h4 {
+    font-size: 16px;
+  }
+
+  .portfolio .portfolio-card .portfolio-image-container .portfolio-overlay .portfolio-info .project-category {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+
+  .portfolio .portfolio-card .portfolio-image-container .portfolio-overlay .portfolio-actions {
+    gap: 8px;
+  }
+
+  .portfolio .portfolio-card .portfolio-image-container .portfolio-overlay .portfolio-actions a {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .portfolio .portfolio-card .portfolio-meta {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .portfolio .portfolio-card .portfolio-meta .project-tags {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .portfolio .portfolio-card .portfolio-meta .project-tags .tag {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+
+  .portfolio .portfolio-bottom {
+    margin-top: 30px;
+    padding-top: 25px;
+    text-align: center;
+  }
+
+  .portfolio .portfolio-bottom h3 {
+    font-size: 21px;
+  }
+
+  .portfolio .portfolio-bottom p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .portfolio .portfolio-bottom .btn-accent {
+    margin-top: 15px;
+    padding: 12px 22px;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 380px) {
+  .portfolio .portfolio-filters {
+    gap: 6px;
+  }
+
+  .portfolio .portfolio-filters li {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .portfolio .portfolio-card .portfolio-image-container .portfolio-overlay {
+    padding: 12px;
+  }
+
+  .portfolio .portfolio-card .portfolio-image-container .portfolio-overlay .portfolio-info h4 {
+    font-size: 14px;
+  }
+
+  .portfolio .portfolio-card .portfolio-meta .project-tags .tag {
+    font-size: 9px;
+  }
 }
