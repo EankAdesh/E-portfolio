@@ -160,18 +160,25 @@ if (typeof GLightbox !== 'undefined') {
       });
     });
 
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
+   isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
+  filters.addEventListener('click', function() {
+    if (!initIsotope) return;
+
+    const activeFilter = isotopeItem.querySelector('.isotope-filters .filter-active');
+
+    if (activeFilter) {
+      activeFilter.classList.remove('filter-active');
+    }
+
+    this.classList.add('filter-active');
+
+    initIsotope.arrange({
+      filter: this.getAttribute('data-filter')
     });
+
+    aosInit();
+  }, false);
+});
 
   });
 
@@ -181,9 +188,18 @@ if (typeof GLightbox !== 'undefined') {
   function initSwiper() {
     if (typeof Swiper === 'undefined') return;
     document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
+      const configElement = swiperElement.querySelector(".swiper-config");
+
+if (!configElement) return;
+
+let config;
+
+try {
+  config = JSON.parse(configElement.innerHTML.trim());
+} catch (error) {
+  console.error('Invalid Swiper configuration:', error);
+  return;
+}
 
       if (swiperElement.classList.contains("swiper-tab")) {
         initSwiperWithCustomPagination(swiperElement, config);
@@ -198,7 +214,7 @@ if (typeof GLightbox !== 'undefined') {
   /**
    * Correct scrolling position upon page load for URLs containing hash links.
    */
-  window.addEventListener('load', function(e) {
+  window.addEventListener('load', function() {
     if (window.location.hash) {
       if (document.querySelector(window.location.hash)) {
         setTimeout(() => {
