@@ -49,10 +49,6 @@
   });
 
   /**
-   * Toggle mobile nav dropdowns
-   */
-
-  /**
    * Preloader
    */
   const preloader = document.querySelector('#preloader');
